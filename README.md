@@ -1,10 +1,10 @@
-![UOR JCS NFC: provisional UOR Foundation illustration, not approved branding](assets/readme-banner-PLACEHOLDER.png)
-
-*Illustrative Foundation PNG placeholder, pending brand review.*
+![UOR JCS NFC project banner](assets/readme-banner.webp)
 
 # uor-jcs-nfc
 
-**A strict JSON canonicalization and SHA-256 digest profile, currently an unpublished RC5 draft.** Its reference implementation and conformance materials are included for inspection, not evidence of a finalized registry entry.
+Two systems can reproduce a JSON document's digest only if they agree on which bytes are admitted, how the content is normalized and how the hash is encoded.
+
+**UOR-JCS-NFC is a strict JSON canonicalization and SHA-256 digest profile, currently an unpublished RC5 draft.** Its reference implementation and conformance materials are included for inspection, not evidence of a finalized registry entry.
 
 [Specification](SPEC.md) · [Reference implementation](uor_jcs_nfc_ref.py) · [Conformance](#conformance) · [Regenerate vectors](#regenerating-the-corpus) · [Identity boundaries](#jcs1-is-a-different-context) · [License](#license)
 
@@ -28,7 +28,18 @@ collisions, and a pinned digest representation. See [`SPEC.md`](SPEC.md), which 
 self-contained: everything needed to implement this context and reproduce the corpus is
 in it.
 
+Start with the [conformance replay](#conformance) on CPython 3.12.x using a source checkout. The expected historical result is given below; it is not final registry acceptance.
+
 ## Contents
+
+- [Repository files](#repository-files)
+- [Conformance](#conformance)
+- [Regenerating the corpus](#regenerating-the-corpus)
+- [Design notes](#design-notes)
+- [Identity boundary](#jcs1-is-a-different-context)
+- [License](#license)
+
+## Repository files
 
 | Path | |
 |---|---|
@@ -38,6 +49,8 @@ in it.
 | `conformance/` | Vector corpus, generation receipt, mutation suite and report |
 
 ## Conformance
+
+From the root of a source checkout, use Python 3.12 with Unicode 15.0.0. This replays the committed corpus and mutation suite; it does not regenerate the corpus or publish anything.
 
 ```bash
 cd conformance
